@@ -4,13 +4,22 @@
 **/.env
 **/.env.*
 
-# IDE 配置
+# IDE 与系统文件
 .idea/
 *.iml
+.vscode/
+.DS_Store
+Thumbs.db
 
-# Python 运行产物
+# Python 运行产物与虚拟环境
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .venv/
 venv/
+
+# Node.js 依赖与构建产物
+node_modules/
+dist/
+build/
+.next/
