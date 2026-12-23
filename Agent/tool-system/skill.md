@@ -23,9 +23,48 @@
 
 
 # claudeCode 的skills 系统
+---
+    name: deploy-prod
+    description: 部署当前分支到生产环境
+    when_to_use: 当用户明确要求部署到生产时
+    allowed-tools:
+      - Bash(git:*)
+      - Bash(kubectl:*)
+    disable-model-invocation: true
+    context: fork
+    model: sonnet
+    hooks:
+      PreToolUse:
+        - matcher: Bash
+          hooks:
+            - command: "echo '即将执行: '$TOOL_INPUT' ' >&2 && exit 2"
+    paths:
+      - deploy/**
+      - k8s/**
+    ---
 
 
 # OpenClaw 的skills 系统
+---
+openclaw:
+  install:
+    - kind: brew
+      formula: sherpa-onnx
+      bins: [sherpa-onnx-offline-tts]
+    - kind: node
+      package: playwright
+      bins: [playwright]
+    - kind: go
+      module: github.com/example/tool@latest
+    - kind: uv
+      package: some-python-tool
+    - kind: download
+      url: https://github.com/.../release.tar.gz
+      extract: true
+  os: [macos, linux]
+  requires: 
+    bins: xxxxx
+---
 
 
 
